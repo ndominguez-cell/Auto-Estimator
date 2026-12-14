@@ -1,0 +1,42 @@
+{
+  "name": "auto-estimator",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "test": "node --test tests/queue-delivery.test.mjs tests/queue-lifecycle-sql.test.mjs tests/retry-state.test.mjs tests/architecture-durability.test.mjs tests/subscription-import.test.mjs tests/paid-estimate-isolation.test.mjs tests/skill-scripts.test.mjs tests/redirects.test.mjs tests/tenant-isolation.test.mjs tests/cost-observations.test.mjs tests/cost-evaluation.test.mjs tests/plan-search-jobs.test.mjs tests/background-jobs.test.mjs tests/trade-scope.test.mjs tests/ai-models.test.mjs tests/estimate-math.test.mjs tests/sov-math.test.mjs tests/document-library.test.mjs tests/upload-limits.test.mjs tests/plan-cache.test.mjs tests/storage-usage.test.mjs tests/bid-delete.test.mjs tests/bid-import.test.mjs tests/external-estimate.test.mjs tests/gmail-import.test.mjs tests/gmail-detect.test.mjs tests/nous-provider.test.mjs tests/gemini-provider.test.mjs tests/budget-and-admin-docs.test.mjs tests/material-index.test.mjs tests/cost-variance.test.mjs tests/cost-import.test.mjs tests/cer.test.mjs tests/scurve.test.mjs tests/recommendations.test.mjs tests/numerics.test.mjs tests/pde-smooth.test.mjs tests/mle.test.mjs tests/dcf.test.mjs tests/reserve.test.mjs tests/bid-optimizer.test.mjs tests/prescriptions.test.mjs tests/demo-polish.test.mjs",
+    "eval:m2": "node scripts/evaluate-m2.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.45.4",
+    "clsx": "^2.1.1",
+    "date-fns": "^3.6.0",
+    "lucide-react": "^1.52.0",
+    "next": "^16.4.2",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.12",
+    "@types/node": "^20",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.0.1",
+    "eslint": "^10.13.0",
+    "eslint-config-next": "^16.4.2",
+    "postcss": "^8.5.30",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5",
+    "wrangler": "^4.151.0"
+  },
+  "overrides": {
+    "postcss": "$postcss"
+  }
+}

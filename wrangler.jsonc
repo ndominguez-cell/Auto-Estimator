@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "auto-estimator",
+  // worker.ts wraps the OpenNext handler with the cron and queue handlers.
+  "main": "worker.ts",
+  "compatibility_date": "2026-09-30",
+  // global_fetch_strictly_public keeps server-side fetches (bid import URLs)
+  // off Cloudflare-internal addresses, backing up the SSRF guard in lib/bid-extract.ts.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "auto-estimator"
+    }
+  ],
+  // Keep plain-text variables set in the Cloudflare dashboard (NEXT_PUBLIC_APP_URL,
+  // GOOGLE_REDIRECT_URI, ...); without this every deploy deletes them.
+  "keep_vars": true,
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    // Must equal the keys of CRON_ROUTES in lib/worker-crons.mjs. Job recovery
+    // is JOB_RECOVERY_CRON ("0 * * * *", top of every hour). To run recovery
+    // once a day, change that constant and this list to the same expression.
+    // The architecture test fails if the lists differ.
+    "crons": ["0 * * * *", "0 6 8 * *", "0 12 * * *"]
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "BACKGROUND_JOBS",
+        "queue": "auto-estimator-background-jobs"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "auto-estimator-background-jobs",
+        // One takeoff per invocation: each gets its own 15-minute budget.
+        "max_batch_size": 1,
+        "max_batch_timeout": 1,
+        "max_retries": 2
+      }
+    ]
+  }
+}
